@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomato Leaf Disease Detector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    <div class="page-shell">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-badge">🍅</span>
+                <div>
+                    <p class="eyebrow">Smart Crop Health</p>
+                    <h2>Tomato Leaf Detector</h2>
+                </div>
+            </div>
+            <div class="header-tag">Powered by ResNet + CV</div>
+        </header>
+
+        <main class="hero-grid">
+            <section class="hero-copy glass-panel">
+                <p class="eyebrow">AI + Image Analysis</p>
+                <h1>Detect tomato leaf diseases <em>instantly.</em></h1>
+                <p class="hero-text">
+                    Upload a tomato leaf photo. Our ResNet model identifies the disease,
+                    estimates the damaged area, and returns an annotated result image with the
+                    diagnosis overlaid directly on your photo.
+                </p>
+
+                {% if error %}
+                    <p class="error-box">⚠ {{ error }}</p>
+                {% endif %}
+
+                <form class="upload-card" action="/analyze" method="POST" enctype="multipart/form-data">
+                    <label class="upload-label" for="leaf_image">Upload tomato leaf image</label>
+                    <div class="file-wrapper">
+                        <input id="leaf_image" name="leaf_image" type="file"
+                               accept=".png,.jpg,.jpeg,.webp" required
+                               onchange="previewFile(this)">
+                        <span class="file-hint">PNG · JPG · JPEG · WEBP</span>
+                    </div>
+                    <div id="preview-box" class="preview-box hidden">
+                        <img id="preview-img" src="" alt="Preview">
+                        <span id="preview-name"></span>
+                    </div>
+                    <button type="submit" id="submit-btn">
+                        <span class="btn-text">Analyze Leaf →</span>
+                        <span class="btn-loading hidden">Analyzing…</span>
+                    </button>
+                </form>
+            </section>
+
+            <section class="glass-panel sidebar-info">
+                <h3>What you'll get</h3>
+                <ul class="feature-list">
+                    <li>
+                        <span class="feat-icon">🔬</span>
+                        <div>
+                            <strong>Disease Classification</strong>
+                            <p>ResNet model identifies the exact disease from 10 categories</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="feat-icon">📊</span>
+                        <div>
+                            <strong>Affected Area %</strong>
+                            <p>Computer vision estimates the damaged vs healthy leaf area</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="feat-icon">🖼️</span>
+                        <div>
+                            <strong>Annotated Output</strong>
+                            <p>Your original image returned with disease name burned in</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="feat-icon">🌡️</span>
+                        <div>
+                            <strong>Severity Rating</strong>
+                            <p>Low / Moderate / High / Critical severity assessment</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="disease-chips">
+                    <p class="eyebrow" style="margin-bottom:10px;">Detectable diseases</p>
+                    <div class="chips">
+                        <span>Bacterial Spot</span><span>Early Blight</span>
+                        <span>Late Blight</span><span>Leaf Mold</span>
+                        <span>Septoria Leaf Spot</span><span>Spider Mites</span>
+                        <span>Target Spot</span><span>Mosaic Virus</span>
+                        <span>Yellow Leaf Curl</span><span>Healthy ✓</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function previewFile(input) {
+            const box = document.getElementById('preview-box');
+            const img = document.getElementById('preview-img');
+            const name = document.getElementById('preview-name');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    img.src = e.target.result;
+                    name.textContent = input.files[0].name;
+                    box.classList.remove('hidden');
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        document.querySelector('form').addEventListener('submit', () => {
+            document.querySelector('.btn-text').classList.add('hidden');
+            document.querySelector('.btn-loading').classList.remove('hidden');
+            document.getElementById('submit-btn').disabled = true;
+        });
+    </script>
+</body>
+</html>

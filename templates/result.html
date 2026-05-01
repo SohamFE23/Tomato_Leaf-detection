@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection Result – {{ disease_name }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="result-body">
+    <div class="noise-overlay"></div>
+    <div class="page-shell result-shell">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-badge">🍅</span>
+                <div>
+                    <p class="eyebrow">Analysis Result</p>
+                    <h2>Tomato Leaf Report</h2>
+                </div>
+            </div>
+            <a class="back-link" href="{{ url_for('home') }}">← Upload Another</a>
+        </header>
+
+        <main class="result-layout">
+
+            <!-- ── LEFT: diagnosis card ── -->
+            <section class="diagnosis-card glass-panel">
+                <p class="eyebrow">Predicted Disease</p>
+                <h1 class="disease-title">{{ disease_name }}</h1>
+
+                <div class="severity-badge sev-{{ severity | lower }}">
+                    {{ severity }} Severity
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-tile">
+                        <span class="stat-label">Affected Area</span>
+                        <strong class="stat-val danger">{{ affected_percent }}%</strong>
+                        <div class="progress-bar">
+                            <div class="progress-fill danger-fill" style="width: {{ affected_percent }}%"></div>
+                        </div>
+                    </article>
+                    <article class="stat-tile">
+                        <span class="stat-label">Healthy Area</span>
+                        <strong class="stat-val green">{{ healthy_percent }}%</strong>
+                        <div class="progress-bar">
+                            <div class="progress-fill green-fill" style="width: {{ healthy_percent }}%"></div>
+                        </div>
+                    </article>
+                    <article class="stat-tile full-width">
+                        <span class="stat-label">Model Confidence</span>
+                        <strong class="stat-val accent">{{ confidence }}%</strong>
+                        <div class="progress-bar">
+                            <div class="progress-fill accent-fill" style="width: {{ confidence }}%"></div>
+                        </div>
+                    </article>
+                </div>
+
+                <a class="back-link inline-back" href="{{ url_for('home') }}">← Analyze Another Leaf</a>
+            </section>
+
+            <!-- ── RIGHT: images ── -->
+            <section class="images-column">
+
+                <!-- Primary: annotated image with label burnt in -->
+                <div class="image-card glass-panel primary-image">
+                    <div class="image-card-header">
+                        <h3>📸 Annotated Result</h3>
+                        <span class="tag">Label overlay on your image</span>
+                    </div>
+                    <img src="{{ annotated_image }}" alt="Annotated tomato leaf with disease label" class="result-img">
+                </div>
+
+                <div class="two-col-images">
+                    <!-- Original upload -->
+                    <div class="image-card glass-panel">
+                        <div class="image-card-header">
+                            <h3>🌿 Original Upload</h3>
+                        </div>
+                        <img src="{{ uploaded_image }}" alt="Uploaded tomato leaf" class="result-img">
+                    </div>
+
+                    <!-- Heatmap -->
+                    <div class="image-card glass-panel">
+                        <div class="image-card-header">
+                            <h3>🔥 Affected Area Highlight</h3>
+                        </div>
+                        <img src="{{ heatmap_image }}" alt="Highlighted affected area" class="result-img">
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+</body>
+</html>
