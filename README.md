@@ -14,8 +14,7 @@ tomato_disease_app/
 ├── train.py                # Training script (ResNet50V2)
 ├── requirements.txt
 ├── tomato_best_model/      # ← PUT YOUR MODEL HERE
-│   ├── best_tomato_model.keras   (or .h5 / SavedModel directory)
-│   └── class_names.txt           (optional – one class per line)
+│   ├── best_tomato_model.pth  (or .h5 / SavedModel directory)
 ├── static/
 │   ├── style.css
 │   └── uploads/            # auto-created at runtime
